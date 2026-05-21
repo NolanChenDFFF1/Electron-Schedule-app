@@ -1,0 +1,27 @@
+appId: com.electron.my-calendar-app
+productName: 智能日历计划簿 # 这将是安装后软件在电脑桌面的名字
+
+directories:
+  output: dist # 打包后的成品输出到 dist 文件夹中
+  buildResources: build
+
+files:
+  - 'out/main/**/*'
+  - 'out/preload/**/*'
+  - 'out/renderer/**/*'
+
+# 核心配置 1：严格指定 Windows 平台只输出 nsis 安装向导
+win:
+  executableName: my-calendar-app
+  target:
+    - target: nsis # 明确告诉打包机：我们要的是 NSIS 标准安装包
+      arch:
+        - x64      # 64位系统
+
+# 核心配置 2：定制安装向导的行为（让它更像一个正规软件）
+nsis:
+  oneClick: false                           # 关闭“一键傻瓜安装”，给用户弹窗提示
+  allowToChangeInstallationDirectory: true  # 允许用户自由选择把软件安装到 C盘 还是 D盘
+  createDesktopShortcut: true               # 安装完成后，自动在桌面创建精美的快捷方式图标
+  createStartMenuShortcut: true             # 自动在开始菜单创建快捷方式
+  shortcutName: 智能日历计划簿
